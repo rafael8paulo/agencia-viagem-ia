@@ -1,5 +1,19 @@
 # agencia-viagem-ia
 
+## Dependencies
+
+You need to have "ollama" installed on your machine and have the following models downloaded:
+- gpt-oss:20b
+- nomic-embed-text
+
+```shell
+ollama pull gpt-oss:20b
+```
+
+```shell
+ollama pull nomic-embed-text
+```
+
 This project uses Quarkus, the Supersonic Subatomic Java Framework.
 
 If you want to learn more about Quarkus, please visit its website: https://quarkus.io/ .
