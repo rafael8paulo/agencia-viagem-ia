@@ -17,28 +17,22 @@ import java.nio.file.Paths;
 
 @ApplicationScoped
 public class DocumentIngestor {
-
     @Inject
     EmbeddingStore<TextSegment> store;
-
     @Inject
     EmbeddingModel embeddingModel;
 
     public void onStart(@Observes StartupEvent event) {
-        Document document = FileSystemDocumentLoader.loadDocument(Paths.get("src/main/resources/rag/pacotes-viagem.md"));
-
+        Document document = FileSystemDocumentLoader.loadDocument(
+                Paths.get("src/main/resources/rag/pacotes-viagem.md")
+        );
         document.metadata().put("type", "packages");
-
         DocumentSplitter splitter = DocumentSplitters.recursive(200, 20);
-
-        EmbeddingStoreIngestor ingestor =
-                EmbeddingStoreIngestor.builder()
-                        .documentSplitter(splitter)
-                        .embeddingModel(embeddingModel)
-                        .embeddingStore(store)
-                        .build();
-
+        EmbeddingStoreIngestor ingestor = EmbeddingStoreIngestor.builder()
+                .documentSplitter(splitter)
+                .embeddingModel(embeddingModel)
+                .embeddingStore(store)
+                .build();
         ingestor.ingest(document);
     }
-
 }
